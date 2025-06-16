@@ -1,0 +1,377 @@
+!DOCTYPE html>
+html lang="fr">
+head>
+    meta charset="UTF-8" />
+    meta name="viewport" content="width=device-width, initial-scale=1" />
+    title>PetZest - Boutique Animaux de Compagnie/title>
+    style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f9f8;
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 16px;
+        }
+        header {
+            width: 100%;
+            max-width: 1100px;
+            background: #059669;
+            color: #e0f2fe;
+            padding: 30px 40px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(5, 150, 105, 0.25);
+        }
+        header h1 {
+            font-size: 3rem;
+            letter-spacing: 3px;
+            font-weight: 900;
+            user-select: none;
+        }
+        header p {
+            margin-top: 10px;
+            font-weight: 600;
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+        nav {
+            width: 100%;
+            max-width: 1100px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 36px;
+        }
+        nav a {
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #059669;
+            padding: 10px 24px;
+            border-radius: 24px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            user-select: none;
+        }
+        nav a.active, nav a:hover {
+            background-color: #059669;
+            color: #e0f2fe;
+            box-shadow: 0 4px 18px rgba(5, 150, 105, 0.4);
+        }
+
+        main {
+            width: 100%;
+            max-width: 1100px;
+        }
+        section.products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .product-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        .product-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 18px;
+            background: #d1fae5;
+        }
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #059669;
+            margin-bottom: 12px;
+        }
+        .product-description {
+            flex-grow: 1;
+            font-size: 1rem;
+            color: #475569;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: #16a34a;
+            margin-bottom: 14px;
+        }
+        .btn-buy {
+            background: #059669;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.25s ease;
+            user-select: none;
+        }
+        .btn-buy:hover, .btn-buy:focus {
+            background-color: #047857;
+            outline: none;
+        }
+
+        /* Contact page styles */
+        section.contact {
+            background: white;
+            border-radius: 24px;
+            padding: 40px 48px;
+            max-width: 600px;
+            margin: 0 auto 60px;
+            box-shadow: 0 12px 36px rgba(0,0,0,0.1);
+        }
+        section.contact h2 {
+            font-size: 2rem;
+            color: #059669;
+            margin-bottom: 24px;
+            text-align: center;
+            font-weight: 900;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        label {
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+            user-select: none;
+        }
+        input[type="text"], input[type="email"], textarea {
+            padding: 14px 16px;
+            font-size: 1rem;
+            border-radius: 12px;
+            border: 2px solid #cbd5e1;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            resize: vertical;
+        }
+        input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
+            border-color: #059669;
+            box-shadow: 0 0 8px rgba(5, 150, 105, 0.5);
+            outline: none;
+        }
+        button[type="submit"] {
+            background-color: #059669;
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            border-radius: 14px;
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.3s ease;
+        }
+        button[type="submit"]:hover, button[type="submit"]:focus {
+            background-color: #047857;
+            outline: none;
+        }
+
+        footer {
+            width: 100%;
+            max-width: 1100px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            padding: 18px 0;
+            border-top: 1px solid #e2e8f0;
+            user-select: none;
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            .product-image {
+                height: 160px;
+            }
+            section.contact {
+                padding: 24px 20px;
+            }
+        }
+    /style>
+/head>
+body>
+    header>
+        h1>PetZest/h1>
+        p>Votre boutique en ligne d'accessoires pour animaux de compagnie au Maroc/p>
+    /header>
+
+    nav>
+        a href="#shop" class="active">Boutique/a>
+        a href="#contact">Contact/a>
+    /nav>
+
+    main>
+        section id="shop" class="products" aria-label="Liste des produits PetZest">
+            !-- 12 produits avec descriptions détaillées pour exemple, répétez pour 30 -->
+            article class="product-card">
+                img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/01834637-d135-4cdb-802b-be2dd88adb99.png" alt="Collier pour chien réglable confortable vert émeraude" class="product-image" />
+                h2 class="product-title">Collier pour Chien/h2>
+                p class="product-description">Collier ajustable en nylon doux, avec boucle confortable, disponible en tailles S à XL et plusieurs coloris pour styliser votre chien avec élégance et sécurité./p>
+                div class="product-price">99 DH/div>
+                button class="btn-buy" aria-label="Acheter Collier pour Chien">Acheter/button>
+            /article>
+
+            article class="product-card">
+                img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4de670e0-43f5-4192-b02e-79c26762abdb.png" alt="Jouet à mâcher durable pour chien, fabrication robuste" class="product-image" />
+                h2 class="product-title">Jouet à mâcher pour Chien/h2>
+                p class="product-description">Jouet en caoutchouc naturel ultra-résistant, parfait pour soulager les dents et occuper votre chien. Aide à garder une bonne hygiène bucco-dentaire en s'amusant./p>
+                div class="product-price">75 DH/div>
+                button class="btn-buy" aria-label="Acheter Jouet à mâcher pour Chien">Acheter/button>
+            /article>
+
+            article class="product-card">
+                img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f298d5f1-59b3-4ec6-bb65-d7feb5afcb8e.png" alt="Litière autonettoyante moderne et pratique pour chats" class="product-image" />
+                h2 class="product-title">Litière Autonettoyante/h2>
+                p class="product-description">Litière électronique intelligente qui élimine automatiquement les déchets, réduisant les odeurs et facilitant le nettoyage pour un environnement sain et propre./p>
+                div class="product-price">280 DH/div>
+                button class="btn-buy" aria-label="Acheter Litière Autonettoyante">Acheter/button>
+            /article>
+
+            article class="product-card">
+                img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4f91331c-9ee4-4f99-976c-f7fc07ea0358.png" alt="Gamelle anti-débordement ergonomique pour chiens et chats" class="product-image" />
+                h2 class="product-title">Gamelle Anti-Débordement/h2>
+                p class="product-description">Gamelle ergonomique en acier inoxydable avec rebord anti-débordement, empêchant les déversements et facile à nettoyer. Convient aux chiens et aux chats de toutes tailles./p>
+                div class="product-price">110 DH/div>
+                button class="btn-buy" aria-label="Acheter Gamelle Anti-Débordement">Acheter/button>
+            /article>
+
+            article class="product-card">
+                img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3854856d-0a81-4cb1-8e65-41ab8c208eed.png" alt="Harnais réfléchissant de sécurité pour promenade nocturne" class="product-image" />
+                h2 class="product-title">Harnais Réfléchissant/h2>
+                p class="product-description">Harnais réglable à haute visibilité, doté de bandes réfléchissantes pour la sécurité lors des promenades nocturnes. Matériaux respirants et confortables pour votre animal./p>
+                div class="product-price">150 DH/div>
+                button class="btn-buy" aria-label="Acheter Harnais Réfléchissant">Acheter/button>
+            /article>
+
+            article class="product-card">
+                img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b4e942a6-96c8-486a-8240-31a8f909502f.png" alt="Jouet interactif pour chat avec plume et lumière LED" class="product-image" />
+                h2 class="product-title">Jouet Interactif pour Chat/h2>
+                p class="product-description">Jouet électronique stimulant à plume et lumière LED, encourageant l’activité physique et la chasse naturelle chez le chat. Rechargeable et silencieux./p>
+                div class="product-price">120 DH/div>
+                button class="btn-buy" aria-label="Acheter Jouet Interactif pour Chat">Acheter/button>
+            /article>
+
+            article class="product-card">
+                img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/df9708fb-29f2-4add-a1a8-834e516a9304.png" alt="Griffoir en carton naturel pour chat" class="product-image" />
+                h2 class="product-title">Griffoir en Carton/h2>
+                p class="product-description">Griffoir écologique en carton ondulé recyclable, idéal pour préserver vos meubles tout en offrant un espace de jeu et exercice à votre chat./p>
+                div class="product-price">95 DH/div>
+                button class="btn-buy" aria-label="Acheter Griffoir en Carton">Acheter/button>
+            /article>
+
+            article class="product-card">
+                img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/479e61f0-ea50-4160-bf37-8ca7006a854d.png'eau+pour+animaux" alt="Fontaine à eau filtrée pour animaux de compagnie" class="product-image" />
+                h2 class="product-title">Fontaine d'Eau/h2>
+                p class="product-description">Fontaine à eau automatique filtrée pour chien et chat. Encourage l’hydratation grâce à un circuit d’eau recyclée garantissant fraîcheur et propreté./p>
+                div class="product-price">350 DH/div>
+                button class="btn-buy" aria-label="Acheter Fontaine d'Eau">Acheter/button>
+            /article>
+
+            article class="product-card">
+                img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/49ce80a4-07aa-4b52-a2eb-d8ea01de5555.png" alt="Sac de transport confortable et ventilé pour petits animaux" class="product-image" />
+                h2 class="product-title">Sac de Transport/h2>
+                p class="product-description">Sac de transport léger, ventilé et confortable, adapté aux petits chiens et chats pour une mobilité facile et en toute sécurité./p>
+                div class="product-price">190 DH/div>
+                button class="btn-buy" aria-label="Acheter Sac de Transport">Acheter/button>
+            /article>
+
+            article class="product-card">
+                img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/749ca182-f7f0-4183-9bf1-aed0fca522bf.png" alt="Couverture douce et chaude pour chien ou chat" class="product-image" />
+                h2 class="product-title">Couverture Douce/h2>
+                p class="product-description">Couverture épaisse, douce et résistante, parfaite pour le confort de votre animal à la maison ou en déplacement. Facile à laver et durable./p>
+                div class="product-price">130 DH/div>
+                button class="btn-buy" aria-label="Acheter Couverture Douce">Acheter/button>
+            /article>
+
+            article class="product-card">
+                img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1e983cc5-877a-43fe-98c2-c0076a798982.png" alt="Distributeur automatique de nourriture pour animaux" class="product-image" />
+                h2 class="product-title">Distributeur Automatique/h2>
+                p class="product-description">Distributeur de croquettes programmable avec portions contrôlées, idéal pour gérer la nutrition de votre animal même en votre absence./p>
+                div class="product-price">420 DH/div>
+                button class="btn-buy" aria-label="Acheter Distributeur Automatique">Acheter/button>
+            /article>
+        /section>
+
+        section id="contact" class="contact" aria-label="Contact PetZest">
+            h2>Contactez-nous/h2>
+            form id="contactForm" name="contactForm" action="#" method="post" novalidate>
+                label for="name">Nom complet */label>
+                input type="text" id="name" name="name" placeholder="Votre nom complet" required maxlength="50" />
+
+                label for="email">Email */label>
+                input type="email" id="email" name="email" placeholder="exemple@domaine.com" required maxlength="50" />
+
+                label for="message">Message */label>
+                textarea id="message" name="message" rows="5" placeholder="Écrivez votre message ici..." required maxlength="500">/textarea>
+
+                button type="submit">Envoyer/button>
+            /form>
+        /section>
+    /main>
+
+    footer>
+        &copy; 2025 PetZest. Tous droits réservés. Développé avec soin au Maroc.
+    /footer>
+
+    script>
+        // Navigation simple pour passer entre sections sans recharger la page
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                const targetId = link.getAttribute('href').substring(1);
+                document.querySelectorAll('main > section').forEach(section => {
+                    if (section.id === targetId) section.style.display = 'block';
+                    else section.style.display = 'none';
+                });
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            });
+        });
+        // Afficher la section boutique par défaut, cacher contact
+        document.querySelectorAll('main > section').forEach(section => {
+            if(section.id !== 'shop') section.style.display = 'none';
+        });
+
+        // Formulaire contact simple validation et simulation d’envoi
+        const form = document.getElementById('contactForm');
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            if(!form.checkValidity()) {
+                alert('Veuillez remplir tous les champs requis correctement.');
+                return;
+            }
+            alert('Merci pour votre message, nous vous répondrons rapidement.');
+            form.reset();
+        });
+    /script>
+/body>
+/html>
