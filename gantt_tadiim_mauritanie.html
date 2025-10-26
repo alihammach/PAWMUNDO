@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagramme de Gantt - Station TADIIM Mauritanie</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .project-info {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .project-info h3 {
+            color: #34495e;
+            margin-top: 0;
+        }
+        .gantt-container {
+            width: 100%;
+            height: 800px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: auto;
+            background: white;
+        }
+        .legend {
+            margin-top: 20px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .legend h4 {
+            margin-top: 0;
+            color: #495057;
+        }
+        .legend-item {
+            display: inline-block;
+            margin-right: 20px;
+            margin-bottom: 10px;
+        }
+        .legend-color {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+            vertical-align: middle;
+            border-radius: 3px;
+        }
+        .phase1 { background-color: #3498db; }
+        .phase2 { background-color: #e74c3c; }
+        .phase3 { background-color: #f39c12; }
+        .phase4 { background-color: #27ae60; }
+        .phase5 { background-color: #9b59b6; }
+        .resources {
+            margin-top: 30px;
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+        }
+        .sectors {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .sector {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+        }
+        .sector h5 {
+            margin: 0 0 10px 0;
+            color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🇲🇷 Projet Station de Traitement de Données TADIIM - Mauritanie</h1>
+        
+        <div class="project-info">
+            <h3>📋 Informations du Projet</h3>
+            <p><strong>Objectif :</strong> Création d'une station de traitement de données pour l'emploi et la formation professionnelle en Mauritanie, basée sur le modèle Pôle Emploi français</p>
+            <p><strong>Durée totale :</strong> 24 mois</p>
+            <p><strong>Budget estimé :</strong> 2,5 - 3,5 millions EUR</p>
+            <p><strong>Partenaires clés :</strong> Ministère de l'Emploi mauritanien, AFD, Pôle Emploi International, Universités locales</p>
+        </div>
+
+        <div class="gantt-container">
+            <div class="mermaid">
+gantt
+    title Diagramme de Gantt - Station TADIIM Mauritanie
+    dateFormat YYYY-MM-DD
+    axisFormat %m/%Y
+    
+    section Phase 1 - Étude et Conception
+    Étude de faisabilité                    :phase1-1, 2024-01-01, 45d
+    Analyse du marché mauritanien          :phase1-2, after phase1-1, 30d
+    Adaptation modèle Pôle Emploi          :phase1-3, after phase1-1, 60d
+    Étude secteurs économiques             :phase1-4, after phase1-2, 45d
+    Conception architecture technique      :phase1-5, after phase1-3, 30d
+    Validation cahier des charges          :milestone, after phase1-5, 1d
+
+    section Phase 2 - Partenariats et Ressources
+    Identification partenaires locaux      :phase2-1, 2024-02-15, 60d
+    Négociation accords institutionnels    :phase2-2, after phase2-1, 45d
+    Recrutement équipe projet              :phase2-3, after phase2-1, 90d
+    Formation équipe locale                :phase2-4, after phase2-3, 60d
+    Mise en place infrastructure          :phase2-5, after phase2-2, 120d
+
+    section Phase 3 - Développement Système
+    Développement plateforme centrale      :phase3-1, 2024-06-01, 180d
+    Intégration données sectorielles      :phase3-2, after phase3-1, 90d
+    Développement modules spécialisés     :phase3-3, after phase3-1, 120d
+    Interface multilingue                 :phase3-4, after phase3-1, 90d
+    Tests et validation technique         :phase3-5, after phase3-2, 60d
+
+    section Phase 4 - Pilote et Déploiement
+    Phase pilote région test              :phase4-1, 2024-12-01, 90d
+    Ajustements post-pilote               :phase4-2, after phase4-1, 45d
+    Déploiement national progressif       :phase4-3, after phase4-2, 120d
+    Formation utilisateurs finaux         :phase4-4, after phase4-2, 180d
+    Lancement officiel                    :milestone, after phase4-3, 1d
+
+    section Phase 5 - Optimisation et Maintenance
+    Monitoring et optimisation            :phase5-1, 2025-06-01, 365d
+    Support technique continu             :phase5-2, 2025-06-01, 730d
+    Évolutions et mises à jour            :phase5-3, 2025-09-01, 365d
+    Formation continue équipes            :phase5-4, 2025-06-01, 730d
+    Évaluation impact économique          :phase5-5, 2025-12-01, 180d
+            </div>
+        </div>
+
+        <div class="legend">
+            <h4>📊 Légende des Phases</h4>
+            <div class="legend-item">
+                <span class="legend-color phase1"></span>
+                Phase 1: Étude et Conception
+            </div>
+            <div class="legend-item">
+                <span class="legend-color phase2"></span>
+                Phase 2: Partenariats et Ressources
+            </div>
+            <div class="legend-item">
+                <span class="legend-color phase3"></span>
+                Phase 3: Développement Système
+            </div>
+            <div class="legend-item">
+                <span class="legend-color phase4"></span>
+                Phase 4: Pilote et Déploiement
+            </div>
+            <div class="legend-item">
+                <span class="legend-color phase5"></span>
+                Phase 5: Optimisation et Maintenance
+            </div>
+        </div>
+
+        <div class="resources">
+            <h3>🎯 Ressources Adaptées au Marché Mauritanien</h3>
+            
+            <h4>📱 Technologies et Infrastructure</h4>
+            <ul>
+                <li><strong>Plateforme mobile-first</strong> - Adaptation aux usages locaux (forte pénétration mobile)</li>
+                <li><strong>Connectivité hybride</strong> - Support mode hors-ligne pour zones à faible connectivité</li>
+                <li><strong>Serveurs locaux</strong> - Hébergement en Mauritanie pour réduire la latence</li>
+                <li><strong>Interface adaptative</strong> - Support multi-écrans et différents niveaux de connectivité</li>
+            </ul>
+
+            <h4>👥 Ressources Humaines Locales</h4>
+            <ul>
+                <li><strong>Développeurs mauritaniens</strong> - Formation par experts Pôle Emploi International</li>
+                <li><strong>Conseillers emploi locaux</strong> - Connaissance du marché et des secteurs économiques</li>
+                <li><strong>Traducteurs spécialisés</strong> - Arabe, Français, Pulaar, Soninké, Wolof</li>
+                <li><strong>Analystes sectoriels</strong> - Experts des 8 secteurs économiques prioritaires</li>
+            </ul>
+
+            <h4>🏛️ Partenaires Institutionnels</h4>
+            <ul>
+                <li><strong>Ministère de l'Emploi</strong> - Pilotage politique et réglementaire</li>
+                <li><strong>ANPE Mauritanie</strong> - Intégration services emploi existants</li>
+                <li><strong>Universités locales</strong> - Recherche et formation</li>
+                <li><strong>Chambres de Commerce</strong> - Liaison avec secteur privé</li>
+                <li><strong>Organisations patronales</strong> - Identification besoins entreprises</li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>🏭 Secteurs Économiques Prioritaires</h3>
+            <div class="sectors">
+                <div class="sector">
+                    <h5>🌾 Agriculture</h5>
+                    <p>Modernisation techniques, irrigation, cultures vivrières et d'exportation</p>
+                </div>
+                <div class="sector">
+                    <h5>⛏️ Industrie et Mines</h5>
+                    <p>Fer, or, cuivre, pétrole, gaz naturel, transformation locale</p>
+                </div>
+                <div class="sector">
+                    <h5>🥘 Agro-alimentaire</h5>
+                    <p>Transformation produits agricoles, pêche, élevage, export</p>
+                </div>
+                <div class="sector">
+                    <h5>🏥 Santé Publique</h5>
+                    <p>Personnel médical, équipements, télémédecine, santé rurale</p>
+                </div>
+                <div class="sector">
+                    <h5>🎓 Éducation & Social</h5>
+                    <p>Formation professionnelle, alphabétisation, protection sociale</p>
+                </div>
+                <div class="sector">
+                    <h5>🐟 Pêche</h5>
+                    <p>Pêche artisanale et industrielle, aquaculture, transformation</p>
+                </div>
+                <div class="sector">
+                    <h5>💼 Services</h5>
+                    <p>Banque, assurance, télécommunications, logistique</p>
+                </div>
+                <div class="sector">
+                    <h5>🏖️ Tourisme</h5>
+                    <p>Tourisme culturel, écologique, infrastructure hôtelière</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="resources">
+            <h3>📈 Indicateurs de Succès</h3>
+            <ul>
+                <li><strong>Taux d'adoption :</strong> 70% des demandeurs d'emploi inscrits en 2 ans</li>
+                <li><strong>Placements réalisés :</strong> 15,000 emplois créés/an après déploiement complet</li>
+                <li><strong>Couverture sectorielle :</strong> 80% des entreprises des 8 secteurs connectées</li>
+                <li><strong>Formation professionnelle :</strong> 25,000 personnes formées/an</li>
+                <li><strong>Réduction délai placement :</strong> -40% du temps moyen de recherche d'emploi</li>
+                <li><strong>Satisfaction utilisateurs :</strong> >85% taux de satisfaction</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            gantt: {
+                fontSize: 12,
+                gridLineStartPadding: 350,
+                bottomPadding: 50,
+                leftPadding: 120,
+                topPadding: 50,
+                rightPadding: 100
+            }
+        });
+    </script>
+</body>
+</html>
